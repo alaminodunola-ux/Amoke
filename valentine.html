@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mystery of Amoke 💖</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #ff4b7d, #0b0b2d);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 520px;
+    width: 90%;
+    padding: 35px;
+    background: rgba(0,0,0,0.45);
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255,75,125,0.4);
+    z-index: 2;
+}
+button {
+    background: linear-gradient(45deg,#ff4b7d,#ff9a9e);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 18px;
+}
+button:hover { transform: scale(1.05); }
+.hidden { display: none; }
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 80%;
+    margin-top: 15px;
+}
+.stars{
+    position:absolute;
+    width:2px;height:2px;
+    background:white;
+    animation: twinkle 4s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.2;}to{opacity:1;}
+}
+.heartbeat{
+    animation: beat 1.5s infinite;
+}
+@keyframes beat{
+    0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+<audio id="bgMusic" autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_0b0c3b7f16.mp3" type="audio/mpeg">
+</audio>
+<div class="stars"></div>
+<div class="container">
+
+    <div id="screen1">
+        <h2>🕯️ Welcome, Rabby</h2>
+        <p>But to me… you will always be <b>Amoke</b> ❤️</p>
+        <p>Only someone truly special can solve this mystery…</p>
+        <button onclick="next(2)">Begin the Journey ✨</button>
+    </div>
+
+    <div id="screen2" class="hidden">
+        <h3>🕵️‍♀️ Prove you're not an imposter, Amoke 😌</h3>
+        <p>What do you like calling me?</p>
+        <button onclick="checkQ1('Babe 😂')">Babe 😂</button><br>
+        <button onclick="checkQ1('omosapa 🙄')">omosapa 🙄</button><br>
+        <button onclick="checkQ1('akanbi 😭')">akanbi 😭</button>
+        <p id="q1error" style="color:#ffb3c1;"></p>
+    </div>
+
+    <div id="screen3" class="hidden">
+        <h3>💞 Memory Check, Rabby 💞</h3>
+        <p>When is our anniversary?</p>
+        <button onclick="checkQ2('February 27th')">February 27th</button><br>
+        <button onclick="checkQ2('November 3rd')">November 3rd</button><br>
+        <button onclick="checkQ2('April 9th')">April 9th</button>
+        <p id="q2error" style="color:#ffb3c1;"></p>
+    </div>
+
+    <div id="screen4" class="hidden">
+        <h3>💍 Future Question, my fish 🐟😂</h3>
+        <p>How long do you think we’ll be together?</p>
+        <button onclick="checkQ3('forever')">forever</button><br>
+        <button onclick="checkQ3('till death do us part')">till death do us part</button><br>
+        <button onclick="checkQ3('even in jannah')">even in jannah i’ll ask for you and still be with you then 😂</button>
+        <p id="q3error" style="color:#ffb3c1;"></p>
+    </div>
+
+    <div id="screen5" class="hidden">
+        <h3>💌 Final Message Before the Finale 💌</h3>
+        <p>Rabby my love ❤️</p>
+        <p>If I’ve been lacking in some ways and you haven’t told me yet, please rush to Snap, WhatsApp, Insta, TikTok and tell me,
+        because I want to do right by you and be the man of your dreams.
+        I love you so much my baby ❤️
+        so do it as soon as you are done with this.</p>
+        <button onclick="nextFinal()">Continue 💖</button>
+    </div>
+
+    <div id="screenFinal" class="hidden">
+        <h2>💘 Rabby… Will You Be My Valentine? 💘</h2>
+        <p>Amoke, you’re not just my answer… you’re my forever ❤️</p>
+        <button id="yesBtn" onclick="yes()">YES 💕</button>
+        <button id="noBtn" onclick="noChallenge()">NO 🙈</button>
+    </div>
+
+    <div id="screenYes" class="hidden heartbeat">
+        <h2>🥹❤️ AMOKE SAID YES ❤️🥹</h2>
+        <h1 style="font-size:32px;">🎉 Happy Valentine’s Day, Amoke 💖</h1>
+        <p>Rabby my fish 😂 thank you for saying yes, our first real Valentine of many 💖</p>
+        <p>Forever starts today ❤️</p>
+        <canvas id="confettiCanvas"></canvas>
+    </div>
+
+    <div id="screenNo" class="hidden">
+        <h2>🤭 Almost…</h2>
+        <p><b>For you to pick NO, you have to answer this question:</b></p>
+        <p>What is the color of my aunty's neighbor's friend's sister's dog's fur? 😄</p>
+        <button onclick="backToYes()">Take me back to previous page 💘</button>
+    </div>
+
+</div>
+
+<script>
+function next(n) {
+    document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('screen' + n).classList.remove('hidden');
+}
+
+function checkQ1(ans){
+    if(ans.startsWith('omosapa')){
+        next(3);
+    }else{
+        document.getElementById('q1error').innerText = 'Wrong answer Amoke 😭 try again 💕';
+    }
+}
+
+function checkQ2(ans){
+    if(ans==='November 3rd'){
+        next(4);
+    }else{
+        document.getElementById('q2error').innerText = 'Nope fish 🐟😂 try again 💖';
+    }
+}
+
+function checkQ3(ans){
+    if(ans==='even in jannah'){
+        next(5);
+    }else{
+        document.getElementById('q3error').innerText = 'Not deep enough Rabby 😭❤️ try again';
+    }
+}
+
+function nextFinal(){
+    document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('screenFinal').classList.remove('hidden');
+}
+
+function yes(){
+    document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('screenYes').classList.remove('hidden');
+    startConfetti();
+}
+
+function noChallenge(){
+    document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('screenNo').classList.remove('hidden');
+}
+
+function backToYes(){
+    document.querySelectorAll('.container > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById('screenFinal').classList.remove('hidden');
+    document.getElementById('noBtn').style.display = 'none';
+    document.getElementById('yesBtn').style.fontSize = '22px';
+    document.getElementById('yesBtn').style.padding = '18px 40px';
+}
+
+function startConfetti(){
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confetti = [];
+    const colors = ['#ff4b7d','#ff9a9e','#ffffff','#ffd1dc'];
+
+    for(let i=0;i<200;i++){
+        confetti.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height - canvas.height,
+            r: Math.random()*6+2,
+            d: Math.random()*canvas.height,
+            color: colors[Math.floor(Math.random()*colors.length)],
+            tilt: Math.random()*10-10
+        });
+    }
+
+    function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        confetti.forEach(c=>{
+            ctx.beginPath();
+            ctx.fillStyle = c.color;
+            ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+            ctx.fill();
+        });
+        update();
+    }
+
+    function update(){
+        confetti.forEach(c=>{
+            c.y += Math.cos(c.d)+3;
+            c.x += Math.sin(c.d);
+            if(c.y > canvas.height){
+                c.y = -10;
+            }
+        });
+    }
+
+    setInterval(draw,20);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const starContainer=document.querySelector('.stars');
+ for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='stars';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.animationDuration=(2+Math.random()*5)+'s';
+  starContainer.appendChild(s);
+ }
+});
+
+</script>
+
+</body>
+</html>
